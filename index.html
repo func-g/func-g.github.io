@@ -8,39 +8,28 @@
   <title>FuncGen — Function-Centric Data Generation</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="videos.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="#top">FuncGen<span>.</span></a>
-    <nav aria-label="Page sections">
-      <a href="#paper">Paper</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-    </nav>
-    <span class="venue-label">RAL 2026</span>
-  </header>
-
   <main id="top">
     <section class="intro" id="paper">
       <div class="intro-copy">
-        <p class="eyebrow">ROBOT LEARNING · TOOL GENERALIZATION</p>
         <h1><span>FuncGen:</span> Function-Centric Data Generation for Robotic Skill Transfer Across Tool Geometries</h1>
         <p class="authors">Anonymous RAL Submission</p>
-        <p class="venue">IEEE Robotics and Automation Letters · 2026</p>
       </div>
-      <figure class="overview-figure">
-        <img src="assets/funcgen-overview.png" alt="FuncGen overview: augmenting grasp and functional contact geometry from one human demonstration for tool transfer.">
-      </figure>
       <div class="abstract-block">
         <h2>Abstract</h2>
         <p>Tools that serve the same function can differ substantially in where they can be grasped and how they must move relative to a target object. Existing data generation methods typically increase shape diversity through object replacement, deformation, or synthesis. However, their geometric augmentation relies on complete object models, limiting the range of grasp and interaction configurations covered by the training data.</p>
         <p>We present <strong>FuncGen</strong>, which generates manipulation data from a single RGB-D human demonstration by sampling functional configurations without constructing a complete tool model for each sample. A transferable hybrid representation combines sparse grasp and contact points with dense point-cloud geometry of the grasp region. Continuous sampling varies grasp geometry, functional contact locations, and target dimensions. Motion adaptation preserves demonstrated spatial constraints, while policy observations encode the relative grasp and contact geometry. Experiments show transfer across unseen tool instances, target objects, and tool categories, outperforming the evaluated baselines.</p>
       </div>
+      <figure class="overview-figure">
+        <img src="assets/funcgen-overview.png" alt="FuncGen overview: augmenting grasp and functional contact geometry from one human demonstration for tool transfer.">
+      </figure>
     </section>
 
     <section class="method section" id="method">
       <div class="section-head">
-        <p class="eyebrow">01 · IMPLEMENTATION</p>
         <h2>Generate data in a functional space.</h2>
         <p>FuncGen turns one RGB-D demonstration into varied training configurations, then uses the same functional geometry to adapt motion and construct policy observations.</p>
       </div>
@@ -54,58 +43,32 @@
       </div>
     </section>
 
-    <section class="results section" id="results">
-      <div class="section-head">
-        <p class="eyebrow">02 · EXPERIMENTAL RESULTS</p>
-        <h2>Transfer across tools and tasks.</h2>
-        <p>Five manipulation tasks are evaluated across increasing levels of tool and target variation.</p>
-      </div>
-      <figure class="evaluation-figure">
-        <img src="assets/funcgen-evaluation.png" alt="Experimental setup showing five tool-use tasks and the generalization evaluation levels.">
-        <figcaption>Evaluation tasks and generalization settings.</figcaption>
-      </figure>
-      <div class="task-list" aria-label="Evaluation tasks">
-        <span>Pour</span><span>Sweep</span><span>Oil</span><span>Place</span><span>Pound</span>
-      </div>
-      <div class="result-summary">
-        <p>At Level 2, FuncGen reaches an average success rate of <strong>92.8%</strong>, compared with 20.0% for DP3 and 18.4% for DP.</p>
-        <p>At Level 3 cross-category generalization, the evaluated baselines fail. FuncGen reaches <strong>89.6%</strong> in simulation and <strong>84.8%</strong> in real-world experiments.</p>
-      </div>
-      <div class="tables">
-        <div class="table-wrap">
-          <h3>Level 2 · Target geometry generalization</h3>
-          <table>
-            <thead><tr><th>Method</th><th>Pour</th><th>Sweep</th><th>Oil</th><th>Place</th><th>Pound</th><th>Avg.</th></tr></thead>
-            <tbody>
-              <tr><th>DP</th><td>20.0</td><td>28.0</td><td>20.0</td><td>12.0</td><td>12.0</td><td>18.4</td></tr>
-              <tr><th>DP3</th><td>16.0</td><td>40.0</td><td>16.0</td><td>12.0</td><td>16.0</td><td>20.0</td></tr>
-              <tr><th>SPOT</th><td>16.0</td><td>16.0</td><td>16.0</td><td>12.0</td><td>12.0</td><td>14.4</td></tr>
-              <tr><th>DemoGen</th><td>12.0</td><td>32.0</td><td>12.0</td><td>12.0</td><td>12.0</td><td>16.0</td></tr>
-              <tr class="ours"><th>FuncGen</th><td>96.0</td><td>96.0</td><td>88.0</td><td>92.0</td><td>92.0</td><td>92.8</td></tr>
-            </tbody>
-          </table>
+    <section class="results section" id="results" aria-labelledby="results-title">
+      <div class="section-head"><h2 id="results-title">Experimental Results</h2></div>
+      <div class="experiment-browser">
+        <div class="task-switch" role="group" aria-label="Choose a task">
+          <button type="button" data-task="pour" aria-pressed="true" aria-controls="video-gallery">Pour</button>
+          <button type="button" data-task="sweep" aria-pressed="false" aria-controls="video-gallery">Sweep</button>
+          <button type="button" data-task="oil" aria-pressed="false" aria-controls="video-gallery">Oil</button>
+          <button type="button" data-task="place" aria-pressed="false" aria-controls="video-gallery">Place</button>
+          <button type="button" data-task="pound" aria-pressed="false" aria-controls="video-gallery">Pound</button>
         </div>
-        <div class="table-wrap">
-          <h3>Level 3 · Cross-category generalization</h3>
-          <table>
-            <thead><tr><th>Method</th><th>Environment</th><th>Pour</th><th>Sweep</th><th>Oil</th><th>Place</th><th>Pound</th><th>Avg.</th></tr></thead>
-            <tbody>
-              <tr><th>Baselines</th><td>Simulation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><th>Baselines</th><td>Real world</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr class="ours"><th>FuncGen</th><td>Simulation</td><td>92.0</td><td>92.0</td><td>84.0</td><td>88.0</td><td>92.0</td><td>89.6</td></tr>
-              <tr class="ours"><th>FuncGen</th><td>Real world</td><td>88.0</td><td>84.0</td><td>80.0</td><td>88.0</td><td>84.0</td><td>84.8</td></tr>
-            </tbody>
-          </table>
+        <div class="level-switch" role="group" aria-label="Choose a difficulty level">
+          <button type="button" data-level="1" aria-pressed="true" aria-controls="video-gallery">Level 1</button>
+          <button type="button" data-level="2" aria-pressed="false" aria-controls="video-gallery">Level 2</button>
+          <button type="button" data-level="3" aria-pressed="false" aria-controls="video-gallery">Level 3</button>
         </div>
+        <p class="selection-label" id="selection-label" role="status">Pour · Level 1</p>
+        <div id="video-gallery" class="video-gallery" role="region" aria-label="Experiment videos">
+          <figure class="video-item">
+            <video controls playsinline loop muted preload="metadata" aria-label="Pour, Level 1, placeholder video" src="assets/videos/button-act.mp4"></video>
+          </figure>
+        </div>
+        <p class="placeholder-note">Preview video — experiment recordings will be added.</p>
+        <noscript><p class="noscript-note">Enable JavaScript to switch tasks and difficulty levels.</p></noscript>
       </div>
-      <figure class="qualitative-figure">
-        <img src="assets/funcgen-qualitative.png" alt="Qualitative comparison of grasping and tool-target interaction results for FuncGen and baselines.">
-        <figcaption>Qualitative comparison of grasping and functional execution.</figcaption>
-      </figure>
-      <p class="metric-note">Success rates (%). “—” denotes failure to complete the Level 3 tasks, as reported in the paper. Level 2 values are transcribed from Table 2; Level 3 values are transcribed from Table 3.</p>
     </section>
   </main>
 
-  <footer><a class="wordmark" href="#top">FuncGen<span>.</span></a><p>Function-Centric Data Generation for Robotic Skill Transfer Across Tool Geometries</p></footer>
 </body>
 </html>
