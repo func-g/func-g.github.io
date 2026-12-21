@@ -38,10 +38,17 @@
       video.src = clip.src;
       if (clip.poster) video.poster = clip.poster;
       video.setAttribute('aria-label', `${taskName}, Level ${level}, video ${index + 1}`);
+      let usedPlaceholderFallback = false;
       video.addEventListener('play', () => {
         gallery.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
       });
       video.addEventListener('error', () => {
+        if (!usedPlaceholderFallback && clip.src !== 'assets/videos/button-act.mp4') {
+          usedPlaceholderFallback = true;
+          video.src = 'assets/videos/button-act.mp4';
+          video.load();
+          return;
+        }
         if (figure.querySelector('.video-message')) return;
         const message = document.createElement('p');
         message.className = 'video-message';
