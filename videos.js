@@ -14,12 +14,12 @@ window.EXPERIMENT_VIDEOS = {
   sweep: {
     1: [{ src: 'assets/videos/sweep-l1.mp4' }],
     2: [{ src: 'assets/videos/sweep-l2.mp4' }],
-    3: [{ src: 'assets/videos/sweep-l3.mp4' }]
+    3: [{ src: 'assets/videos/sweep-l2.mp4' }]
   },
   oil: {
     1: [{ src: 'assets/videos/oil-l1.mp4' }],
     2: [{ src: 'assets/videos/oil-l2.mp4' }],
-    3: [{ src: 'assets/videos/oil-l3.mp4' }]
+    3: [{ src: 'assets/videos/oil-l2.mp4' }]
   },
   place: {
     1: [{ src: 'assets/videos/place-l1.mp4' }],
